@@ -57,7 +57,10 @@ def direct_llm(train: pd.DataFrame, n: int, seed: int, *, llm: Any, creator_inpu
     """
     knowledge = "\n".join(f"- Q: {a.question.text}\n  A: {a.answer}" for a in creator_input.answered_questions) or "(none)"
     system = SystemMessage(
-        content=(f"You generate realistic synthetic tabular records. Output ONLY a JSON array of flat objects, one per record, using exactly these keys: {json.dumps(list(train.columns))}. Use realistic values and realistic variety; do not repeat records.")
+        content=(
+            "You generate realistic synthetic tabular records. Output ONLY a JSON array of flat objects, one per record, "
+            f"using exactly these keys: {json.dumps(list(train.columns))}. Use realistic values and realistic variety; do not repeat records."
+        )
     )
     context = (
         f"Dataset description:\n{creator_input.rephrased_description or creator_input.user_description}\n\n"
@@ -101,7 +104,11 @@ def _sdv(train: pd.DataFrame, n: int, seed: int, synthesizer: str) -> pd.DataFra
     # nullable timestamps stored as ''), so normalise them to real nulls first.
     train = train.copy().replace(r"^\s*$", None, regex=True)
     metadata = Metadata.detect_from_dataframe(train, table_name="table")
-    model = CTGANSynthesizer(metadata, epochs=100, verbose=False) if synthesizer == "ctgan" else GaussianCopulaSynthesizer(metadata)
+    # CTGAN's memory scales with batch size: at SDV's default (500) the D3-scale fit needs
+    # ~82 GiB of GPU (measured on an exclusive 80 GB A100), which exceeds commonly available cards.
+    # Reduce the batch for large tables — a standard, disclosed knob.
+    batch = 128 if len(train) > 20_000 else 500
+    model = CTGANSynthesizer(metadata, epochs=100, verbose=False, batch_size=batch) if synthesizer == "ctgan" else GaussianCopulaSynthesizer(metadata)
     model.fit(train)
     return model.sample(num_rows=n)
 

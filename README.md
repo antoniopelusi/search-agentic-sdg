@@ -9,7 +9,7 @@ synthetic-data generator service.
 - **SDG Creator** (`src/search/creator/sdg_creator.py`) plans, writes, reviews and
   Docker-validates a FastAPI generator package.
 
-Developed as part of [SEARCH](https://www.search-project.eu), an Innovative Health Initiative (IHI) project.
+Developed as part of [SEARCH](https://ihi-search.eu/), an Innovative Health Initiative (IHI) project.
 
 ## Requirements
 
@@ -140,7 +140,10 @@ datasets/                dataset provenance and build instructions
 ## Acknowledgements
 
 This project is partly supported by the Innovative Health Initiative Joint Undertaking (IHI JU)
-under grant agreement No. 101172997 — SEARCH.
+under grant agreement No. 101172997 — [SEARCH](https://ihi-search.eu/).
+Views and opinions expressed are however those of the author(s) only and do not necessarily
+reflect those of the European Union or the IHI JU. Neither the European Union nor the IHI JU can
+be held responsible for them.
 
 Built with [LangChain](https://github.com/langchain-ai/langchain) for LLM orchestration and
 [READI](https://github.com/IBM/readi-privacy) for semantic type detection.
