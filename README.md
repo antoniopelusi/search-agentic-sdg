@@ -36,6 +36,10 @@ export SDG_MODEL=openai/gpt-4o                      # optional: generator model 
 The API key is read from `$OPENAI_API_KEY` (or the variable named by `--api-key-env`) and sent to
 the endpoint, so use an endpoint that accepts that key.
 
+Instead of exporting the variables, copy [.env.template](.env.template) to `.env` and fill in your
+values — both the CLI and the experiment scripts pick it up automatically (shell variables always
+take precedence).
+
 ## Datasets
 
 The experiments use five relational datasets, which are **not** bundled with this repository —

@@ -27,6 +27,15 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO_ROOT"
 
+# Load .env if present (see .env.template).  Variables already exported in the
+# shell take precedence, so a value here never overrides an explicit override.
+if [[ -f .env ]]; then
+  set -a
+  # shellcheck disable=SC1091
+  source .env
+  set +a
+fi
+
 OUTPUT="${OUTPUT:-results}"
 ANSWERS="${ANSWERS:-oracle}"
 N_RECORDS="${N_RECORDS:-200}"
