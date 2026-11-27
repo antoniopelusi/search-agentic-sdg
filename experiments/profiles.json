@@ -1,0 +1,27 @@
+[
+  {
+    "name": "strong",
+    "model": "openai/gpt-4o",
+    "api_base": "https://your-litellm-endpoint.example.com",
+    "judge_model": "openai/gpt-4o"
+  },
+  {
+    "name": "fast",
+    "model": "openai/gpt-4o-mini",
+    "api_base": "https://your-litellm-endpoint.example.com",
+    "judge_model": "openai/gpt-4o"
+  },
+  {
+    "name": "open-weights",
+    "model": "openai/qwen/qwen3-32b",
+    "api_base": "https://your-litellm-endpoint.example.com",
+    "judge_model": "openai/gpt-4o"
+  },
+  {
+    "name": "strong-small-critic",
+    "model": "openai/gpt-4o",
+    "api_base": "https://your-litellm-endpoint.example.com",
+    "critic_model": "openai/gpt-4o-mini",
+    "judge_model": "openai/gpt-4o"
+  }
+]

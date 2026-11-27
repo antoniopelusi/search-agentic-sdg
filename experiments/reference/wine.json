@@ -1,0 +1,21 @@
+{
+  "status": "authored",
+  "source": "wine+quality/winequality.names (Cortez et al., 2009)",
+  "actors": [
+    {"name": "Red wine sample", "aliases": ["red wine", "wine sample", "winequality red"], "tables": ["winequality-red"], "description": "One red Vinho Verde sample with 11 physicochemical measurements and a sensory quality score."},
+    {"name": "White wine sample", "aliases": ["white wine", "winequality white"], "tables": ["winequality-white"], "description": "One white Vinho Verde sample with the same schema as the red table."}
+  ],
+  "relationships": [],
+  "semantic_types": {
+    "winequality-red": {
+      "fixed acidity": "Numeric", "volatile acidity": "Numeric", "citric acid": "Numeric", "residual sugar": "Numeric",
+      "chlorides": "Numeric", "free sulfur dioxide": "Numeric", "total sulfur dioxide": "Numeric", "density": "Numeric",
+      "pH": "Numeric", "sulphates": "Numeric", "alcohol": "Numeric", "quality": "Numeric"
+    },
+    "winequality-white": {
+      "fixed acidity": "Numeric", "volatile acidity": "Numeric", "citric acid": "Numeric", "residual sugar": "Numeric",
+      "chlorides": "Numeric", "free sulfur dioxide": "Numeric", "total sulfur dioxide": "Numeric", "density": "Numeric",
+      "pH": "Numeric", "sulphates": "Numeric", "alcohol": "Numeric", "quality": "Numeric"
+    }
+  }
+}

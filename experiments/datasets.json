@@ -1,0 +1,58 @@
+{
+  "_comment": "Dataset registry for the experiments. Paths are relative to the repository root unless absolute; 'path_env' overrides 'path' when the variable is set. MIMIC-III is credentialed data: only run D1 and D1-obf against an endpoint permitted by the PhysioNet data-use agreement. D1-obf is the pre-built copy of D1 with tables T0.. and columns C0.. (scripts/rename_tables_and_cols.sh); it is mapped to D1 by position.",
+  "datasets": [
+    {
+      "id": "D4",
+      "description": "This is a database of Portuguese 'Vinho Verde' wine samples. It has two tables, winequality-red and winequality-white. Each row is one wine sample with eleven physicochemical measurements (acidity, sugar, chlorides, sulfur dioxide, density, pH, sulphates, alcohol) and a sensory quality score given by wine experts.",
+      "generation_prompt": "Generate realistic wine samples in the style of the winequality-red table: eleven physicochemical measurements and an integer sensory quality score between 0 and 10, with realistic ranges and correlations between the measurements.",
+      "path": "datasets/wine.db",
+      "path_env": "SDG_WINE_DB",
+      "primary_table": "winequality-red",
+      "notes": "wine+quality/winequality.names",
+      "reference": "reference/wine.json",
+      "task": {"target": "quality", "type": "classification"},
+      "split": {"holdout_fraction": 0.3}
+    },
+    {
+      "id": "D1",
+      "description": "This is a medical database containing information about hospital patients. It includes tables for patient admissions, ICU stays, diagnoses, procedures, lab events, prescriptions, and various other clinical events. The database tracks patient demographics, admission details, diagnosis codes (ICD), procedure codes, laboratory test results, medications prescribed, and caregiver information. It is designed for analyzing patient care patterns, treatment outcomes, and clinical research in intensive care settings.",
+      "generation_prompt": "Generate realistic patient pathways including hospital admissions, laboratory events and clinical procedures that faithfully mimic the statistical distributions and clinical patterns found in the MIMIC-III database.",
+      "path": "datasets/mimic_iii.db",
+      "path_env": "SDG_MIMIC_DB",
+      "primary_table": "ADMISSIONS",
+      "reference": "reference/mimic3.draft.json",
+      "task": {"target": "HOSPITAL_EXPIRE_FLAG", "type": "classification"},
+      "split": {"holdout_fraction": 0.3}
+    },
+    {
+      "id": "D1-obf",
+      "description": "This is a relational database with several tables whose names and columns have been anonymised. It records events about individuals that are linked across tables through shared identifiers.",
+      "generation_prompt": "Generate realistic records that mimic the statistical distributions and the relationships between tables of this database.",
+      "path": "datasets/mimic_iii_obf.db",
+      "path_env": "SDG_MIMIC_OBF_DB",
+      "obfuscate_of": "D1",
+      "primary_table": "ADMISSIONS",
+      "experiments": ["E1"]
+    },
+    {
+      "id": "D2",
+      "description": "This is a synthetic electronic health record database exported from Synthea. It contains patients, encounters, conditions, medications, procedures, observations and care plans.",
+      "generation_prompt": "Generate realistic synthetic patient records with encounters, conditions, medications and observations that mimic the source database.",
+      "path": "datasets/synthea.db",
+      "path_env": "SDG_SYNTHEA_DB",
+      "primary_table": "encounters",
+      "reference": "reference/synthea.json",
+      "split": {"holdout_fraction": 0.3}
+    },
+    {
+      "id": "D3",
+      "description": "This is a Brazilian e-commerce database from the Olist marketplace. It contains customers, orders, order items, payments, reviews, products, sellers, a geolocation table and a product-category translation table. Orders are placed by customers, contain items sold by sellers, and are paid and reviewed.",
+      "generation_prompt": "Generate realistic e-commerce orders with their customers, items, payments and reviews that mimic the statistical distributions and the relationships between the tables of this database.",
+      "path": "datasets/brasilian-ecommerce.db",
+      "path_env": "SDG_D3_DB",
+      "primary_table": "olist_orders_dataset",
+      "reference": "reference/d3.json",
+      "split": {"holdout_fraction": 0.3}
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "status": "draft",
+  "source": "MIMIC-III documentation (https://mimic.mit.edu/docs/iii/tables/), machine-drafted from the schema documentation (not from any system output) as a starting point; it is NOT yet independently annotated or adjudicated. Per the experiment plan, two annotators must label this before any system output is inspected; report Cohen's kappa afterwards.",
+  "actors": [
+    {"name": "Patient", "aliases": ["subject"], "tables": ["PATIENTS"], "description": "Demographics and vital status."},
+    {"name": "Hospital admission", "aliases": ["admission", "hospital stay", "encounter"], "tables": ["ADMISSIONS"], "description": "One hospital stay of a patient."},
+    {"name": "ICU stay", "aliases": ["icu", "intensive care stay"], "tables": ["ICUSTAYS"], "description": "A stay in an intensive care unit within an admission."},
+    {"name": "Diagnosis", "aliases": ["icd diagnosis"], "tables": ["DIAGNOSES_ICD", "D_ICD_DIAGNOSES"], "description": "Hospital-assigned ICD-9 diagnoses and the code dictionary."},
+    {"name": "Procedure", "aliases": ["icd procedure"], "tables": ["PROCEDURES_ICD", "D_ICD_PROCEDURES"], "description": "ICD-9 procedures and the code dictionary."},
+    {"name": "Laboratory test", "aliases": ["lab event", "lab result", "laboratory"], "tables": ["LABEVENTS", "D_LABITEMS"], "description": "Laboratory measurements and the item dictionary."},
+    {"name": "Medication", "aliases": ["prescription", "drug"], "tables": ["PRESCRIPTIONS"], "description": "Medication orders."},
+    {"name": "Caregiver", "aliases": ["provider", "clinician", "staff"], "tables": ["CAREGIVERS"], "description": "Staff who documented care."}
+  ],
+  "relationships": [
+    {"source": "Hospital admission", "target": "Patient"},
+    {"source": "ICU stay", "target": "Hospital admission"},
+    {"source": "ICU stay", "target": "Patient"},
+    {"source": "Diagnosis", "target": "Hospital admission"},
+    {"source": "Procedure", "target": "Hospital admission"},
+    {"source": "Laboratory test", "target": "Hospital admission"},
+    {"source": "Laboratory test", "target": "Patient"},
+    {"source": "Medication", "target": "Hospital admission"},
+    {"source": "Medication", "target": "ICU stay"}
+  ],
+  "semantic_types": {
+    "PATIENTS": {"SUBJECT_ID": null, "GENDER": "Gender", "DOB": null, "DOD": null}
+  }
+}

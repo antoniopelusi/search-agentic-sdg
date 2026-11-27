@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "search-agentic-sdg"
+version = "0.1.0"
+description = "Agentic SDG generator - SEARCH"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "Stefano Braghin", email = "stefanob@ie.ibm.com"},
+    {name = "Anisa Halimi", email = "anisa.halimi@ibm.com"},
+    {name = "Antonio Pelusi", email = "apelusi3@uninsubria.it"},
+]
+keywords = ["sdg", "search", "agentic"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "datasets",
+    "langgraph",
+    "langchain-core",
+    "langchain-litellm",
+    "langchain-community",
+    "boto3>=1.43.32",
+    "duckduckgo-search>=6.0.0",
+    "readi-privacy",
+    "docker==7.1.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.34.0",
+    "langchain>=1.0.0",
+    "httpx>=0.28.0",
+    "pandas>=2.2.0",
+    "numpy>=2.0.0",
+    "scipy>=1.13.0",
+    "scikit-learn>=1.5.0",
+]
+
+[project.optional-dependencies]
+baselines = [
+    "sdv>=1.17.0",
+    "be-great>=0.0.9",
+]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "ty"
+]
+
+[project.urls]
+Homepage = "https://github.com/antoniopelusi/search-agentic-sdg"
+Repository = "https://github.com/antoniopelusi/search-agentic-sdg.git"
+
+[tool.ruff]
+line-length = 256
+indent-width = 4
+
+# Assume Python 3.12
+target-version = "py312"
+
+[tool.pytest.ini_options]
+pythonpath = ["tests"]
+testpaths = ["tests"]
+markers = ["docker: needs a running Docker daemon"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/search"]
