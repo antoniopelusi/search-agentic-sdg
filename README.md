@@ -60,6 +60,15 @@ Each dataset's location can be overridden with the `SDG_WINE_DB`, `SDG_MIMIC_DB`
 uv run pytest                  # offline: scripted LLM, no network, Docker tests skip when no daemon is available
 ```
 
+## Development
+
+Pre-commit hooks (ruff lint + format, whitespace and file hygiene checks):
+
+```bash
+uv run pre-commit install      # once per clone
+uv run pre-commit run --all-files
+```
+
 ## Usage
 
 Run the Explorer on a database:

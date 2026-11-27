@@ -179,9 +179,6 @@ def single_shot_analysis(llm: Any, db_path: Any, description: str, *, with_sampl
 
     schema = schema_text(db_path, sample_rows if with_samples else 0)
     system = SystemMessage(
-        content=(
-            "You are a data analyst. Given a dataset description and its schema, identify the KEY ACTORS (entities) of the data model, "
-            "the tables that represent each actor, and how actors connect to each other. Be specific and structured."
-        )
+        content=("You are a data analyst. Given a dataset description and its schema, identify the KEY ACTORS (entities) of the data model, the tables that represent each actor, and how actors connect to each other. Be specific and structured.")
     )
     return message_text(llm.invoke([system, HumanMessage(content=f"DESCRIPTION:\n{description}\n\nSCHEMA:\n{schema}")]))

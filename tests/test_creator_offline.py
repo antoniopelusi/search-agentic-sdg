@@ -184,7 +184,7 @@ def _real_import_check(tmp_path, run_py: str):
     try:
         client = docker_utils.get_client(120)
         client.ping()
-    except Exception:  # noqa: BLE001
+    except Exception:
         pytest.skip("Docker not available")
     out = Path(tmp_path) / "pkg"
     docker_utils.write_package(out, {"run.py": run_py})
@@ -225,7 +225,7 @@ def test_generator_prompts_forbid_uvicorn_import_string(tmp_path):
     assert any("build_tools(model)" in p for p in script.prompts)  # model is injected, not hard-coded
 
 
-MINIMAL_RUN = '''
+MINIMAL_RUN = """
 import os
 from fastapi import FastAPI
 from pydantic import BaseModel
@@ -247,7 +247,7 @@ def generate(req: Req):
 
 if __name__ == "__main__":
     uvicorn.run(app, host=os.environ.get("SDG_HOST", "127.0.0.1"), port=int(os.environ.get("PORT", 8080)))
-'''
+"""
 
 
 @pytest.mark.docker
@@ -256,7 +256,7 @@ def test_real_docker_serve_and_generate(tmp_path):
     try:
         client = docker_utils.get_client(300)
         client.ping()
-    except Exception:  # noqa: BLE001
+    except Exception:
         pytest.skip("Docker not available")
     out = tmp_path / "pkg"
     docker_utils.write_package(out, {"run.py": MINIMAL_RUN})

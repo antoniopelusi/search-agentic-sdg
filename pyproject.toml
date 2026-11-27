@@ -13,6 +13,7 @@ authors = [
     {name = "Stefano Braghin", email = "stefanob@ie.ibm.com"},
     {name = "Anisa Halimi", email = "anisa.halimi@ibm.com"},
     {name = "Antonio Pelusi", email = "apelusi3@uninsubria.it"},
+    {name = "Liubov Nedoshivina", email = "liubov.nedoshivina@ibm.com"},
 ]
 keywords = ["sdg", "search", "agentic"]
 classifiers = [
@@ -53,7 +54,8 @@ dev = [
     "pytest",
     "pytest-cov",
     "ruff",
-    "ty"
+    "ty",
+    "pre-commit"
 ]
 
 [project.urls]
@@ -66,6 +68,10 @@ indent-width = 4
 
 # Assume Python 3.12
 target-version = "py312"
+
+[tool.ruff.lint]
+# BLE001: blind except is intentional in the agent repair loops (every failure is fed back to the LLM)
+ignore = ["BLE001"]
 
 [tool.pytest.ini_options]
 pythonpath = ["tests"]

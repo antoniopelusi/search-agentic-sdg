@@ -259,9 +259,7 @@ class ExplorerResult(BaseModel):
     ]
     auto_answer_failures: Annotated[
         list[dict],
-        Field(default_factory=list, description='Auto-answer attempts that failed, as {"id", "reason"} dicts; '
-            'the reason is "declined" (the model judged real data necessary) or "format_error" '
-            "(the model answered but ignored the AUTO_ANSWER format)."),
+        Field(default_factory=list, description='Auto-answer attempts that failed, as {"id", "reason"} dicts; the reason is "declined" (the model judged real data necessary) or "format_error" (the model answered but ignored the AUTO_ANSWER format).'),
     ]
     questions_remaining: Annotated[
         int,

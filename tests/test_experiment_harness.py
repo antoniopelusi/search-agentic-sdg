@@ -171,8 +171,7 @@ def test_resume_requires_experiment_coverage_not_just_the_cell_id(registry, tmp_
 
     # last record wins on duplicates (old narrow tag, then a re-run with the full tag)
     main.write_text(
-        json.dumps({"cell_id": "D4|full|p|2", "status": "ok", "experiments": ["E2"]}) + "\n"
-        + json.dumps({"cell_id": "D4|full|p|2", "status": "ok", "experiments": ["E2", "E3", "E4"]}) + "\n",
+        json.dumps({"cell_id": "D4|full|p|2", "status": "ok", "experiments": ["E2"]}) + "\n" + json.dumps({"cell_id": "D4|full|p|2", "status": "ok", "experiments": ["E2", "E3", "E4"]}) + "\n",
         encoding="utf-8",
     )
     assert store.done()["D4|full|p|2"] == frozenset({"E2", "E3", "E4"})

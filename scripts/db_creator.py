@@ -133,9 +133,7 @@ def create_database(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(
-        description="Create a SQLite database by importing all CSV files in a directory."
-    )
+    parser = argparse.ArgumentParser(description="Create a SQLite database by importing all CSV files in a directory.")
     parser.add_argument("db", type=Path, help="Path to the output SQLite database file")
     parser.add_argument("csv_dir", type=Path, help="Directory containing CSV files")
     parser.add_argument(

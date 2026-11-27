@@ -175,7 +175,17 @@ def test_prebuilt_obfuscated_dataset_is_split_and_mapped(tmp_path):
     """D1-obf with its own file: no copy of the parent is renamed, the primary table and reference are mapped by position."""
     orig, obf = _build_pair(tmp_path)
     parent = DatasetSpec(id="D1", description="d", generation_prompt="g", path=orig, primary_table="ADMISSIONS", split={"holdout_fraction": 0.3})
-    spec = DatasetSpec(id="D1-obf", description="d", generation_prompt="g", path=obf, primary_table="ADMISSIONS", obfuscate_of="D1", split={"holdout_fraction": 0.3}, extra={"parent_path": parent.path}, reference={"actors": [{"name": "A", "tables": ["ADMISSIONS"], "aliases": ["x"]}], "relationships": []})
+    spec = DatasetSpec(
+        id="D1-obf",
+        description="d",
+        generation_prompt="g",
+        path=obf,
+        primary_table="ADMISSIONS",
+        obfuscate_of="D1",
+        split={"holdout_fraction": 0.3},
+        extra={"parent_path": parent.path},
+        reference={"actors": [{"name": "A", "tables": ["ADMISSIONS"], "aliases": ["x"]}], "relationships": []},
+    )
     bundle = prepare_data(spec, tmp_path / "work", seed=0)
     assert bundle.obfuscation["tables"]["ADMISSIONS"] == "T1" and bundle.reference["actors"][0]["tables"] == ["T1"]
     assert list(bundle.train.columns) == ["C0", "C1", "C2"] and len(bundle.train) + len(bundle.holdout) == 20

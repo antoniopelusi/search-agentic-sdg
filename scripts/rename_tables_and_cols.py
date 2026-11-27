@@ -65,9 +65,7 @@ def rename_tables_and_columns(
             print(f"Using SQLite version: {sqlite_version}")
 
         # Fetch all user tables in rowid order (matching sqlite_master rowid ordering in bash script)
-        cursor = conn.execute(
-            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY rowid"
-        )
+        cursor = conn.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY rowid")
         tables = [row[0] for row in cursor.fetchall()]
 
         if not tables:
@@ -79,17 +77,13 @@ def rename_tables_and_columns(
         temp_tables: list[tuple[str, str]] = []  # (old_name, temp_name)
         for i, old_name in enumerate(tables):
             temp_name = f"__tmp_table_{i}"
-            conn.execute(
-                f"ALTER TABLE {_quote_identifier(old_name)} RENAME TO {_quote_identifier(temp_name)}"
-            )
+            conn.execute(f"ALTER TABLE {_quote_identifier(old_name)} RENAME TO {_quote_identifier(temp_name)}")
             temp_tables.append((old_name, temp_name))
 
         # Table Pass 2: Rename temporary tables to T0, T1, ... and rename their columns
         for t_idx, (old_table, temp_table) in enumerate(temp_tables):
             new_table = f"T{t_idx}"
-            conn.execute(
-                f"ALTER TABLE {_quote_identifier(temp_table)} RENAME TO {_quote_identifier(new_table)}"
-            )
+            conn.execute(f"ALTER TABLE {_quote_identifier(temp_table)} RENAME TO {_quote_identifier(new_table)}")
             mapping["tables"][old_table] = new_table
             mapping["columns"][old_table] = {}
 
@@ -97,28 +91,20 @@ def rename_tables_and_columns(
                 print(f"Renamed table #{t_idx} -> {new_table}")
 
             # Fetch columns in definition order
-            col_cursor = conn.execute(
-                f"SELECT name FROM pragma_table_info({_quote_identifier(new_table)}) ORDER BY cid"
-            )
+            col_cursor = conn.execute(f"SELECT name FROM pragma_table_info({_quote_identifier(new_table)}) ORDER BY cid")
             columns = [row[0] for row in col_cursor.fetchall()]
 
             # Column Pass 1: Rename columns to temporary names
             temp_columns: list[tuple[str, str]] = []  # (old_col, temp_col)
             for c_idx, old_col in enumerate(columns):
                 temp_col = f"__tmp_col_{c_idx}"
-                conn.execute(
-                    f"ALTER TABLE {_quote_identifier(new_table)} RENAME COLUMN "
-                    f"{_quote_identifier(old_col)} TO {_quote_identifier(temp_col)}"
-                )
+                conn.execute(f"ALTER TABLE {_quote_identifier(new_table)} RENAME COLUMN {_quote_identifier(old_col)} TO {_quote_identifier(temp_col)}")
                 temp_columns.append((old_col, temp_col))
 
             # Column Pass 2: Rename temporary columns to C0, C1, ...
             for c_idx, (old_col, temp_col) in enumerate(temp_columns):
                 new_col = f"C{c_idx}"
-                conn.execute(
-                    f"ALTER TABLE {_quote_identifier(new_table)} RENAME COLUMN "
-                    f"{_quote_identifier(temp_col)} TO {_quote_identifier(new_col)}"
-                )
+                conn.execute(f"ALTER TABLE {_quote_identifier(new_table)} RENAME COLUMN {_quote_identifier(temp_col)} TO {_quote_identifier(new_col)}")
                 mapping["columns"][old_table][old_col] = new_col
 
                 if verbose:
@@ -133,9 +119,7 @@ def rename_tables_and_columns(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(
-        description="Obfuscate table and column names in a SQLite database (T0, T1... and C0, C1...)."
-    )
+    parser = argparse.ArgumentParser(description="Obfuscate table and column names in a SQLite database (T0, T1... and C0, C1...).")
     parser.add_argument("db_file", type=Path, help="Path to SQLite database file")
     parser.add_argument(
         "--output",

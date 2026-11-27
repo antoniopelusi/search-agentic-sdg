@@ -36,12 +36,8 @@ def test_create_database_multiple_csvs(tmp_path: Path):
     csv_dir = tmp_path / "csv_data"
     csv_dir.mkdir()
 
-    (csv_dir / "ADMISSIONS.csv").write_text(
-        "hadm_id,subject_id,admittime\n2001,1001,2020-01-01 10:00:00\n", encoding="utf-8"
-    )
-    (csv_dir / "DIAGNOSES_ICD.csv").write_text(
-        "subject_id,hadm_id,icd9_code\n1001,2001,4019\n1001,2001,25000\n", encoding="utf-8"
-    )
+    (csv_dir / "ADMISSIONS.csv").write_text("hadm_id,subject_id,admittime\n2001,1001,2020-01-01 10:00:00\n", encoding="utf-8")
+    (csv_dir / "DIAGNOSES_ICD.csv").write_text("subject_id,hadm_id,icd9_code\n1001,2001,4019\n1001,2001,25000\n", encoding="utf-8")
 
     db_path = tmp_path / "mimic.db"
     tables = create_database(db_path, csv_dir, verbose=False)

@@ -25,6 +25,7 @@ def test_rename_tables_and_columns_in_place(tmp_path: Path):
 
     orig_copy = tmp_path / "orig.db"
     import shutil
+
     shutil.copy2(db_path, orig_copy)
 
     mapping = rename_tables_and_columns(db_path, verbose=False)

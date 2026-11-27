@@ -28,9 +28,9 @@ from search.creator.config import CreatorConfig, ExplorerConfig
 from search.creator.datamodel import ExplorerResult
 from search.creator.explorer import run_agent_interactive
 from search.creator.instrumentation import RunRecorder
-from search.experiments.report import load as report_load
 from search.creator.sdg_creator import run_sdg_creator
 from search.creator.tools import create_database_tools
+from search.experiments.report import load as report_load
 
 from . import baselines, canary, metrics, understanding
 from .answers import build_provider
@@ -350,9 +350,10 @@ class Harness:
             # E6: question payloads are a derived channel out of the toolset boundary; record them for the canary audit.
             base_provider = provider
 
-            def provider(payload):  # noqa: F811
+            def provider(payload):
                 payload_log.append(payload)
                 return base_provider(payload)
+
         t0 = time.perf_counter()
         result = run_agent_interactive(db, spec.description, profile.explorer.model, profile.explorer.api_base, config=cfg, answer_provider=provider, recorder=recorder, llm=self.llm_factory(profile.explorer))
         questions = {
@@ -376,7 +377,14 @@ class Harness:
         prediction = understanding.extract_prediction(self._llm(profile.judge, recorder), result.pathway_actors.analysis, list_sqlite_tables(db_path))
         scores = understanding.score_understanding(prediction, reference)
         semantic = understanding.semantic_type_accuracy((result.database_info.semantic_types if result.database_info else {}) or {}, reference.get("semantic_types", {})) if reference.get("semantic_types") else None
-        return {"scores": scores, "semantic": semantic, "prediction": prediction, "reference_status": reference.get("status", "unknown"), "judge": asdict(profile.judge)["model"], "judge_tokens": recorder.to_dict()["prompt_tokens"] + recorder.to_dict()["completion_tokens"]}
+        return {
+            "scores": scores,
+            "semantic": semantic,
+            "prediction": prediction,
+            "reference_status": reference.get("status", "unknown"),
+            "judge": asdict(profile.judge)["model"],
+            "judge_tokens": recorder.to_dict()["prompt_tokens"] + recorder.to_dict()["completion_tokens"],
+        }
 
     @staticmethod
     def _cost(*summaries: dict[str, Any]) -> dict[str, Any]:

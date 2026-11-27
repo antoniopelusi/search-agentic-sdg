@@ -57,10 +57,7 @@ def direct_llm(train: pd.DataFrame, n: int, seed: int, *, llm: Any, creator_inpu
     """
     knowledge = "\n".join(f"- Q: {a.question.text}\n  A: {a.answer}" for a in creator_input.answered_questions) or "(none)"
     system = SystemMessage(
-        content=(
-            "You generate realistic synthetic tabular records. Output ONLY a JSON array of flat objects, one per record, "
-            f"using exactly these keys: {json.dumps(list(train.columns))}. Use realistic values and realistic variety; do not repeat records."
-        )
+        content=(f"You generate realistic synthetic tabular records. Output ONLY a JSON array of flat objects, one per record, using exactly these keys: {json.dumps(list(train.columns))}. Use realistic values and realistic variety; do not repeat records.")
     )
     context = (
         f"Dataset description:\n{creator_input.rephrased_description or creator_input.user_description}\n\n"

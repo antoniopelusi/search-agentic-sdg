@@ -2,20 +2,18 @@ import logging
 import os
 from uuid import uuid4
 
-from langchain.tools import tool
 from langchain.agents import create_agent
+from langchain.tools import tool
 from langgraph.checkpoint.memory import InMemorySaver
 
+from .datamodel import LabEvent, MedicalPathway, ProcedureEvent
 from .llm import get_llm
-from .datamodel import MedicalPathway, LabEvent, ProcedureEvent
-
 from .prompts import (
+    labevent_generator_prompt,
     pathway_generator_prompt,
     pathway_supervisor_prompt,
-    labevent_generator_prompt,
     procedure_generator_prompt,
 )
-
 
 logger = logging.getLogger(__name__)
 
