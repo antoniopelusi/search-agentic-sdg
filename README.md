@@ -146,7 +146,7 @@ reflect those of the European Union or the IHI JU. Neither the European Union no
 be held responsible for them.
 
 Built with [LangChain](https://github.com/langchain-ai/langchain) for LLM orchestration and
-[READI](https://github.com/IBM/readi-privacy) for semantic type detection.
+[READI](https://github.com/IBM/readi) for semantic type detection.
 
 ## License
 
