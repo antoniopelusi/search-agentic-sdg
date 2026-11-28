@@ -114,7 +114,7 @@ def _execute_tool_calls(message: AIMessage, tools_by_name: dict[str, BaseTool]) 
             try:
                 output = tool.invoke(args)
                 content = output if isinstance(output, str) else json.dumps(output, default=str)
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001 - tool misuse by the LLM must not crash the run
                 content = json.dumps({"error": str(exc)})
         results.append(ToolMessage(content=content, tool_call_id=call_id, name=name))
     return results
@@ -145,7 +145,10 @@ def _tool_loop(bound_llm: Any, plain_llm: Any, tools_by_name: dict[str, BaseTool
     # Close any dangling tool calls with error ToolMessages so the recorded history stays
     # well-formed (an AIMessage with tool_calls must be followed by matching ToolMessages).
     if _has_tool_calls(response):
-        stubs = [ToolMessage(content=json.dumps({"error": "tool budget exhausted; call not executed"}), tool_call_id=call.get("id") or str(uuid.uuid4()), name=call["name"]) for call in response.tool_calls]
+        stubs = [
+            ToolMessage(content=json.dumps({"error": "tool budget exhausted; call not executed"}), tool_call_id=call.get("id") or str(uuid.uuid4()), name=call["name"])
+            for call in response.tool_calls
+        ]
         produced += stubs
         convo += stubs
     produced.append(nudge)
@@ -270,7 +273,7 @@ def create_agent(
         try:
             result = db_by_name["list_tables"].invoke({})
             return [str(t) for t in result] if isinstance(result, list) else []
-        except Exception:
+        except Exception:  # noqa: BLE001
             return []
 
     # ------------------------------------------------------------------ rephrase
@@ -663,7 +666,7 @@ def create_agent(
                 normalised = normalised[: cfg.max_questions]
             questions = [{**q, "id": i} for i, q in enumerate(normalised, 1)]
             logger.info("Parsed %d ranked questions", len(questions))
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             logger.error("Failed to parse questions JSON: %s", exc)
 
         return {
@@ -813,7 +816,7 @@ def create_agent(
                 for q in questions:
                     if q["id"] in new_priority:
                         q["priority"] = new_priority[q["id"]]
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 logger.error("Failed to parse re-ranking (%s); keeping the original order", exc)
             remaining = [q for q in questions if q["id"] not in resolved]
 

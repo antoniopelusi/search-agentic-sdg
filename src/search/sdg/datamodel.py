@@ -1,10 +1,9 @@
 import importlib.resources
-from datetime import datetime
-from enum import StrEnum
 from typing import Annotated
-
-import pandas as pd
+from enum import StrEnum
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+import pandas as pd
 
 
 class AdmissionType(StrEnum):
@@ -171,7 +170,7 @@ def load_valid_lab_elements() -> set[LabElement]:
     with (importlib.resources.files(__package__) / "data" / "MIMIC-III" / "D_LABITEMS.csv").open() as d_labitem:
         data = pd.read_csv(d_labitem)
 
-    return {
+    return set(
         LabElement(
             item_id=element["ITEMID"],
             label=element["LABEL"],
@@ -180,7 +179,7 @@ def load_valid_lab_elements() -> set[LabElement]:
             LOINC_CODE=str(element["LOINC_CODE"]),
         )
         for _, element in data.iterrows()
-    }
+    )
 
 
 valid_lab_element: set[LabElement] = load_valid_lab_elements()
@@ -225,7 +224,7 @@ def load_valid_icd_9_cm() -> set[str]:
     with (importlib.resources.files(__package__) / "data" / "MIMIC-III" / "PROCEDURES_ICD.csv").open() as procedures:
         data = pd.read_csv(procedures)
 
-    return {element["ICD9_CODE"] for _, element in data.iterrows()}
+    return set(element["ICD9_CODE"] for _, element in data.iterrows())
 
 
 valid_icd_9_cm: set[str] = load_valid_icd_9_cm()

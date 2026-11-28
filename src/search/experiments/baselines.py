@@ -103,14 +103,42 @@ def _sdv(train: pd.DataFrame, n: int, seed: int, synthesizer: str) -> pd.DataFra
     # SDV's metadata validation rejects empty strings in datetime columns (e.g. Olist's
     # nullable timestamps stored as ''), so normalise them to real nulls first.
     train = train.copy().replace(r"^\s*$", None, regex=True)
+    if synthesizer == "ctgan":
+        train = _drop_nonkey_ids(train)
     metadata = Metadata.detect_from_dataframe(train, table_name="table")
-    # CTGAN's memory scales with batch size: at SDV's default (500) the D3-scale fit needs
-    # ~82 GiB of GPU (measured on an exclusive 80 GB A100), which exceeds commonly available cards.
-    # Reduce the batch for large tables — a standard, disclosed knob.
-    batch = 128 if len(train) > 20_000 else 500
+    # CTGAN's memory scales with batch size: at SDV's default (500) large tables need
+    # tens of GiB of GPU.  Reduce the batch for large tables — a standard, disclosed knob
+    # (multiple of CTGAN's pac (10): the fit asserts batch % pac == 0).
+    batch = 120 if len(train) > 20_000 else 500
     model = CTGANSynthesizer(metadata, epochs=100, verbose=False, batch_size=batch) if synthesizer == "ctgan" else GaussianCopulaSynthesizer(metadata)
     model.fit(train)
     return model.sample(num_rows=n)
+
+
+def _drop_nonkey_ids(train: pd.DataFrame) -> pd.DataFrame:
+    """
+    Drop sdtype-'id' columns other than the primary key before a CTGAN fit.
+
+    SDV one-hots non-key identifier columns for modeling even though their metadata
+    sdtype is 'id': measured on Olist's orders table, customer_id (~70k categories in
+    the train split) makes the transformed data matrix alone ~18 GiB, which OOMs an
+    *exclusive* 80 GB A100 at batch 120 — reducing the batch cannot fix it, because the
+    width is column-driven.  Identifiers carry no distributional signal, so dropping
+    them is SDV's own recommended remedy ("drop columns that are not necessary to
+    model").  The primary key is kept for SDV's bookkeeping.  Tables without non-key id
+    columns (Synthea, Wine — and every already-measured CTGAN cell) are unaffected:
+    the returned frame is the input frame unchanged.
+    """
+    from sdv.metadata import Metadata
+
+    md = Metadata.detect_from_dataframe(train, table_name="table")
+    table = md.tables["table"]
+    pk = table.primary_key
+    id_cols = [c for c, info in table.columns.items() if info.get("sdtype") == "id" and c != pk]
+    if not id_cols:
+        return train
+    logger.info("ctgan: dropping non-key identifier columns %s (one-hot width would exceed GPU memory)", id_cols)
+    return train.drop(columns=id_cols)
 
 
 def sdv_gaussian_copula(train: pd.DataFrame, n: int, seed: int, **_: Any) -> pd.DataFrame:

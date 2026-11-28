@@ -1,13 +1,11 @@
-import logging
-from typing import Annotated
 from uuid import uuid4
-
-from fastapi import FastAPI, Query
-from pydantic import BaseModel, PositiveInt
-
+import logging
 from search.sdg.datamodel import MedicalPathway
-
-from .agents import generate_pathway, pathway_supervisor
+from pydantic import BaseModel, PositiveInt
+from typing import Annotated
+from .agents import pathway_supervisor
+from .agents import generate_pathway
+from fastapi import FastAPI, Query
 
 
 class PathwaysCreationParams(BaseModel):

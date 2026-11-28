@@ -53,8 +53,8 @@ uv run python scripts/rename_tables_and_cols.py datasets/mimic_iii.db datasets/m
 
 ## D2 — Synthea
 
-Generate synthetic patient records with [Synthea](https://synthea.org)
-(<https://github.com/synthetichealth/synthea>), export to CSV, then:
+Generate synthetic patient records with [Synthea](https://github.com/synthetichealth/synthea)
+(project page: <https://synthea.org>), export to CSV, then:
 
 ```bash
 uv run python scripts/db_creator.py datasets/synthea.db <path-to-synthea-csv-dir>
