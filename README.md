@@ -1,4 +1,4 @@
-# search-agentic-sdg
+# SEARCH Agentic SDG
 
 Two cooperating agents that (1) analyse a dataset and (2) turn the analysis into a runnable
 synthetic-data generator service.
